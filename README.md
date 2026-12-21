@@ -10,6 +10,7 @@
 - **Português brasileiro** — corpus próprio combinando Wikipedia, Domínio Público, corpora curados e legislação brasileira.
 - **Arquitetura Gemma 4** — atenção local/global intercalada, p-RoPE, QK-Norm, MoE opcional, cabeça MTP para *speculative decoding* e modo *thinking*.
 - **Configurável** — presets de ~30M a ~700M parâmetros (e variante MoE), todos definidos em YAML.
+- **Chamada de ferramentas (tools)** — suporte nativo a *function calling* e saída JSON estruturada, como no Gemma 4: tokens especiais + dados sintéticos de tool use gerados via API (mesma pipeline do thinking mode). Não requer mudanças na arquitetura; entra na fase de pós-treino.
 
 ## 🏗️ Arquitetura
 
@@ -97,7 +98,7 @@ Suíte `pytest` cobrindo: causalidade da atenção, correção da máscara do sl
 - [ ] **Fase 1** — Pipeline de dados v1 + treinamento do tokenizer
 - [ ] **Fase 2** — Arquitetura núcleo (dense) + testes → smoke run aprendendo loss
 - [ ] **Fase 3** — Run escalada do preset escolhido; MoE e MTP/speculative decoding
-- [ ] **Fase 4** — Dados sintéticos de raciocínio → thinking mode; avaliação final
+- [ ] **Fase 4** — Dados sintéticos (raciocínio + tool calling) → thinking mode; avaliação final
 
 ## 💻 Requisitos e instalação
 

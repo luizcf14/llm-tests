@@ -16,6 +16,10 @@ artifacts/
 logs/
 runs/
 
+# Temporários do pip (redirecionados para E: por causa do espaço em C:)
+.tmppip/
+.pipcache/
+
 # Cache/temp local (pip redirecionado para cá — C: está sem espaço)
 .tmp/
 .pip-cache/
