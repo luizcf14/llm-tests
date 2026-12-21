@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# Ambientes virtuais
+.venv/
+venv/
+
+# Dados e artefatos (grandes; não versionar)
+data/
+artifacts/
+logs/
+runs/
+
+# Checkpoints / pesos
+*.pt
+*.ckpt
+*.safetensors
+*.bin
+
+# IDEs / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
