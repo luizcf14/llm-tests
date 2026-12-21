@@ -44,7 +44,7 @@ Hardware de referência: **1× NVIDIA RTX 5060 Ti (16 GB)**, treino em bf16 com 
 | Grande | ~700M | ~14 GB (apertado) | 10B+ | semanas |
 | MoE-mini | ~1B total / ~250M ativos | ~12 GB (optimizer 8-bit) | — | semanas |
 
-\* Estimativas grosseiras (FLOPs ≈ 6·N·D). **A Fase 0 faz um benchmark de throughput na GPU para calibrar estes números.** Estratégia: validar a pipeline ponta-a-ponta no preset Pequeno antes de escalar.
+\* Calibrado com benchmark real na RTX 5060 Ti (Fase 0): ~44 TFLOPS bf16 GEMM; passo de treino simulado do preset Pequeno (~150M) mediu **~31,7k tokens/s** (batch 4×1024, 4,3 GB VRAM) → **10B tokens ≈ 3–4 dias**. Estratégia: validar a pipeline ponta-a-ponta no preset Pequeno antes de escalar.
 
 ## 🗂️ Dados pt-BR
 
@@ -94,7 +94,7 @@ Suíte `pytest` cobrindo: causalidade da atenção, correção da máscara do sl
 
 ## 🗺️ Fases do projeto
 
-- [ ] **Fase 0** — Setup do repositório, benchmark de throughput da GPU, calibração dos presets 🔄 *(em andamento)*
+- [x] **Fase 0** — Setup do repositório, benchmark de throughput da GPU (44 TFLOPS bf16; ~31,7k tokens/s @ ~150M), calibração dos presets
 - [ ] **Fase 1** — Pipeline de dados v1 + treinamento do tokenizer
 - [ ] **Fase 2** — Arquitetura núcleo (dense) + testes → smoke run aprendendo loss
 - [ ] **Fase 3** — Run escalada do preset escolhido; MoE e MTP/speculative decoding
