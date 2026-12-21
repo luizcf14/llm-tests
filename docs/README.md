@@ -7,8 +7,9 @@
 | Arquivo | Conteúdo |
 |---|---|
 | [tools-calling.md](tools-calling.md) | Decisão e plano para suporte a chamadas de ferramentas (tool calling / function calling) |
+| [benchmarks.md](benchmarks.md) | Resultados mensuráveis: throughput da GPU (Fase 0) e estimativas calibradas dos presets |
 
-*(novos documentos serão adicionados aqui: arquitetura detalhada, pipeline de dados, formato dos dados sintéticos, resultados de benchmark etc.)*
+*(novos documentos serão adicionados aqui: arquitetura detalhada, pipeline de dados, formato dos dados sintéticos etc.)*
 
 ## Convenção
 
