@@ -27,6 +27,7 @@ Componentes implementados conforme o [Gemma 4 Technical Report](https://arxiv.or
 | **MoE** (opcional) | Especialistas roteados *top-k* + especialista compartilhado, com *load-balancing loss* — escala reduzida do Gemma 4 26B-A4B |
 | **MTP** | Cabeça(s) de *multi-token prediction*: loss auxiliar no treino e *drafter* para *speculative decoding* na inferência |
 | **Thinking mode** | Tokens especiais (`<think>...``) para traços de raciocínio antes da resposta |
+| **Tool calling** | Chamadas de função em JSON estruturado, treinadas com dados sintéticos (ver [docs/tools-calling.md](docs/tools-calling.md)) |
 
 **Diferenças deliberadas do oficial:** vocabulário menor (SentencePiece BPE com 16k–32k em vez de ~262k — exagero para modelos pequenos) e escala reduzida dos especialistas MoE. Multimodal (visão/áudio) e QAT ficam **fora do escopo inicial**, como possíveis fases futuras.
 
@@ -68,6 +69,7 @@ Hardware de referência: **1× NVIDIA RTX 5060 Ti (16 GB)**, treino em bf16 com 
 ```text
 GEMA-PT/
 ├── configs/        # YAMLs dos presets (Mini → Grande, MoE)
+├── docs/           # documentação técnica e decisões de design
 ├── src/
 │   ├── model/      # atenção local/global, RMSNorm, QK-norm, RoPE/p-RoPE, MoE, MTP
 │   ├── data/       # pipeline pt-BR + tokenizer SentencePiece

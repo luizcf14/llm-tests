@@ -16,6 +16,10 @@ artifacts/
 logs/
 runs/
 
+# Cache/temp local (pip redirecionado para cá — C: está sem espaço)
+.tmp/
+.pip-cache/
+
 # Checkpoints / pesos
 *.pt
 *.ckpt
