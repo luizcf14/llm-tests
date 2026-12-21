@@ -20,6 +20,9 @@ runs/
 .tmppip/
 .pipcache/
 
+# Cache do Hugging Face datasets (redirecionado para E:)
+.hf_cache/
+
 # Cache/temp local (pip redirecionado para cá — C: está sem espaço)
 .tmp/
 .pip-cache/
