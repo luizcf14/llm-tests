@@ -1,0 +1,75 @@
+# ============================================================================
+# GEMA-PT — Presets de arquitetura (estilo Gemma 4)
+#
+# Valores MARCADOS COM TODO são rascunhos: serão calibrados na Fase 2 com a
+# utilitários de contagem de parâmetros para bater com as metas do README
+# (~30M / ~150M / ~350M / ~700M ativos; MoE-mini ~1B total / ~250M ativos).
+# vocab_size real vem do tokenizer treinado (artifacts/tokenizer/special_ids.json).
+# ============================================================================
+
+_comum: &comum
+  sliding_window: 1024          # janela das camadas locais (Gemma 3/4)
+  local_global_ratio: 5         # 5 camadas locais : 1 global (configurável; E2B usa 4)
+  rope_base_local: 10000        # RoPE padrão nas locais
+  rope_base_global: 1000000     # base alta nas globais (long-context, estilo Gemma 3/4)
+  p_rope_p: 0.25                # fração de dims rotacionadas (p-RoPE) nas camadas globais
+  reuse_keys_as_values: true    # global layers: values = keys (reduz KV-cache ~37,5%)
+  tie_word_embeddings: true     # lm_head compartilhado com embed_tokens
+  vocab_size: 32000             # TODO: sobrescrever com GetPieceSize() do tokenizer
+
+presets:
+  mini:                          # calibrado: ~31M params (alvo README ~30M) — smoke tests e iteração rápida
+    <<: *comum
+    hidden_size: 512
+    num_layers: 6                # 1 global (i=5, padrão 5:1) + 5 locais → cobre os dois caminhos de atenção
+    num_q_heads: 8
+    head_dim: 64
+    num_kv_heads: 2              # GQA: 2 grupos de KV compartilhados
+    mlp_multiplier: 2            # intermediate = multiplier * hidden (GeGLU)
+
+  pequeno:                       # meta ~150M — preset alvo da pipeline ponta-a-ponta
+    <<: *comum                   # dims coerentes com o benchmark medido (d=768, 12 camadas)
+    hidden_size: 768
+    num_layers: 12               # TODO calibrar
+    num_q_heads: 12
+    head_dim: 64
+    num_kv_heads: 4
+    mlp_multiplier: 4
+
+  medio:                         # meta ~350M
+    <<: *comum
+    hidden_size: 1024
+    num_layers: 20               # TODO calibrar
+    num_q_heads: 16
+    head_dim: 64
+    num_kv_heads: 4
+    mlp_multiplier: 4
+
+  grande:                        # meta ~700M — apertado em 16GB (checkpointing obrigatório)
+    <<: *comum
+    hidden_size: 1280
+    num_layers: 28               # TODO calibrar
+    num_q_heads: 20
+    head_dim: 64
+    num_kv_heads: 4
+    mlp_multiplier: 4
+
+  moe_mini:                      # meta ~1B total / ~250M ativos (estilo Gemma 4 26B-A4B em mini)
+    <<: *comum
+    hidden_size: 768
+    num_layers: 16               # TODO calibrar
+    num_q_heads: 12
+    head_dim: 64
+    num_kv_heads: 4
+    mlp_multiplier: 4            # do especialista compartilhado
+    moe:                         # substitui o MLP denso por MoE em todas as camadas
+      enabled: true
+      num_experts: 32            # TODO calibrar p/ meta de params totais
+      top_k: 4                   # especialistas roteados por token
+      shared_expert: true        # especialista compartilhado sempre ativo (Gemma 4)
+      expert_mlp_multiplier: 1   # intermediate dos roteados = multiplier * hidden
+      router_aux_loss_coef: 0.01 # peso da loss de balanceamento de carga
+
+  # Campos reservados para fases futuras (não implementados ainda):
+  # mtp_heads: 1                 # Fase 3 — cabeças de multi-token prediction
+  # thinking_tokens / tool_tokens: vindos do tokenizer (special_ids.json)

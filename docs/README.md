@@ -8,6 +8,10 @@
 |---|---|
 | [tools-calling.md](tools-calling.md) | Decisão e plano para suporte a chamadas de ferramentas (tool calling / function calling) |
 | [benchmarks.md](benchmarks.md) | Resultados mensuráveis: throughput da GPU (Fase 0) e estimativas calibradas dos presets |
+| [pipeline-dados.md](pipeline-dados.md) | Pipeline pt-BR: estágios, formatos, tokens especiais, decisões de design e resultados medidos |
+| [arquitetura.md](arquitetura.md) | Camadas do modelo (Gemma 4-style), justificativas por componente e guia completo de treinamento |
+| [outra-maquina.md](outra-maquina.md) | Como mover o treino para outro PC: o que copiar, setup e retomada com `--resume` |
+| [exportacao-gguf.md](exportacao-gguf.md) | Plugin extra para exportar checkpoints GEMA-PT para Hugging Face e GGUF (`llama.cpp`) |
 
 *(novos documentos serão adicionados aqui: arquitetura detalhada, pipeline de dados, formato dos dados sintéticos etc.)*
 

@@ -10,7 +10,7 @@ O usuário pediu suporte a **tool calling** no modelo, além do thinking mode e 
 
 Adicionar tool calling ao escopo via três mecanismos:
 
-1. **Tokens especiais** — marcar blocos de ferramenta no fluxo do tokenizer, no mesmo estilo dos tokens de thinking (`<tool_call>`, `<tool_result>` etc., nomes finais a definir junto com o vocabulário).
+1. **Tokens especiais** — marcar blocos de ferramenta no fluxo do tokenizer, no mesmo estilo dos tokens de thinking (`<think>`, `<tool_result>` etc., nomes finais já definidos em `scripts/train_tokenizer.py`).
 2. **Formato de treino** — exemplos em JSON: descrição da função (nome + parâmetros) no prompt do sistema; a resposta do modelo contém `{"name": ..., "arguments": {...}}`; resultado da ferramenta devolvido como turno seguinte.
 3. **Dados sintéticos via API** — mesma pipeline já planejada para o thinking mode: gerar conversas pt-BR com chamadas de função (clima, cálculo, busca, agenda etc.) usando um LLM grande + schemas JSON controlados.
 

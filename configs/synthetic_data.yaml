@@ -1,0 +1,18 @@
+# ============================================================================
+# GEMA-PT — Configuração de geração de dados sintéticos (thinking + tools)
+# Fase 4. Consumido pelo futuro scripts/generate_synthetic.py.
+# Editável a qualquer momento; conexão verificada em 2026-12-22.
+# ============================================================================
+
+ollama:
+  host: "192.168.3.10"          # servidor Ollama remoto na LAN (http://host:port)
+  port: 11434
+  model: "qwen4-build-long"     # gerador dos traços de raciocínio em pt-BR
+  # Outras opções confirmadas no servidor (trocar aqui se preferir):
+  #   qwen4-build-fast, gemma4:e4b,
+  #   hf.co/culturerevolt/gemma-4-12b-heretic-abliterated-GGUF:Q4_K_M
+
+generation:
+  temperature: 0.7              # diversidade nos traços; usar ~0.3 p/ tool calling (JSON)
+  max_tokens: 2048
+  num_workers: 1                # requisições paralelas ao Ollama (cuidar com carga do servidor)

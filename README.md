@@ -27,7 +27,7 @@ Componentes implementados conforme o [Gemma 4 Technical Report](https://arxiv.or
 | MLP | GeGLU-style, dimensões por preset |
 | **MoE** (opcional) | Especialistas roteados *top-k* + especialista compartilhado, com *load-balancing loss* — escala reduzida do Gemma 4 26B-A4B |
 | **MTP** | Cabeça(s) de *multi-token prediction*: loss auxiliar no treino e *drafter* para *speculative decoding* na inferência |
-| **Thinking mode** | Tokens especiais (`<think>...``) para traços de raciocínio antes da resposta |
+| **Thinking mode** | Tokens especiais (`<think>...</think>`) para traços de raciocínio antes da resposta |
 | **Tool calling** | Chamadas de função em JSON estruturado, treinadas com dados sintéticos (ver [docs/tools-calling.md](docs/tools-calling.md)) |
 
 **Diferenças deliberadas do oficial:** vocabulário menor (SentencePiece BPE com 16k–32k em vez de ~262k — exagero para modelos pequenos) e escala reduzida dos especialistas MoE. Multimodal (visão/áudio) e QAT ficam **fora do escopo inicial**, como possíveis fases futuras.
@@ -62,7 +62,7 @@ Hardware de referência: **1× NVIDIA RTX 5060 Ti (16 GB)**, treino em bf16 com 
 ## 🧠 Thinking mode & MTP
 
 - Traços de raciocínio **sintéticos gerados via API** (Gemini/GPT) a partir de perguntas de matemática, código e QA em pt-BR, com prompts controlados para estilo homogêneo;
-- Misturados ao treino na fase final, junto dos tokens especiais `<think>`/``;
+- Misturados ao treino na fase final, junto dos tokens especiais `<think>`/`</think>`;
 - A cabeça MTP também habilita **speculative decoding** na inferência (mais tokens/s no modelo treinado).
 
 ## 📁 Estrutura do projeto
@@ -95,8 +95,8 @@ Suíte `pytest` cobrindo: causalidade da atenção, correção da máscara do sl
 ## 🗺️ Fases do projeto
 
 - [x] **Fase 0** — Setup do repositório, benchmark de throughput da GPU (44 TFLOPS bf16; ~31,7k tokens/s @ ~150M), calibração dos presets
-- [ ] **Fase 1** — Pipeline de dados v1 + treinamento do tokenizer
-- [ ] **Fase 2** — Arquitetura núcleo (dense) + testes → smoke run aprendendo loss
+- [x] **Fase 1** — Pipeline de dados v1 (Wikipedia pt-BR → ~580M tokens) + tokenizer treinado; demais fontes pendentes
+- [x] **Fase 2** — Arquitetura núcleo (dense) + testes verdes + validação em batch real (loss 10.44→9.79 no 1º passo de AdamW)
 - [ ] **Fase 3** — Run escalada do preset escolhido; MoE e MTP/speculative decoding
 - [ ] **Fase 4** — Dados sintéticos (raciocínio + tool calling) → thinking mode; avaliação final
 

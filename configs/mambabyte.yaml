@@ -1,0 +1,46 @@
+# ============================================================================
+# MambaByte — Presets desacoplados (token-free, nível de byte UTF-8)
+#
+# Sem tokenizer SentencePiece: opera diretamente sobre bytes UTF-8 (0..255) +
+# 4 tokens especiais (<pad>, <bos>, <eos>, <unk>) -> vocab_size = 260.
+# ============================================================================
+
+_comum: &comum
+  vocab_size: 260
+  d_state: 16               # dimensão do estado oculto N do SSM (S6)
+  d_conv: 4                 # largura da convolução causal 1D
+  expand: 2                 # fator de expansão interna (d_inner = expand * d_model)
+  tie_word_embeddings: true # lm_head compartilhado com embed_bytes
+
+presets:
+  mini:                     # ~30M parâmetros — testes rápidos e experimentos
+    <<: *comum
+    d_model: 512
+    n_layers: 18
+
+  pequeno:                  # ~150M parâmetros — equivalente ao preset pequeno do GEMA-PT
+    <<: *comum
+    d_model: 1024
+    n_layers: 23
+
+  medio:                    # ~350M parâmetros (Mamba-1)
+    <<: *comum
+    d_model: 1280
+    n_layers: 34
+
+  # --- Variantes Mamba-3 (Trapezoidal + Estado Complexo + MIMO) ---
+  mini_v3:                  # ~30M parâmetros (Mamba-3)
+    <<: *comum
+    ssm_version: 3
+    d_model: 512
+    n_layers: 11
+    headdim: 64
+    mimo_rank: 4
+
+  pequeno_v3:               # ~150M parâmetros (Mamba-3)
+    <<: *comum
+    ssm_version: 3
+    d_model: 1024
+    n_layers: 14
+    headdim: 64
+    mimo_rank: 4
