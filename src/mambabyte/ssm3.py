@@ -22,6 +22,12 @@ from src.mambabyte.config import MambaByteConfig
 from src.mambabyte.ssm import RMSNorm
 
 
+@torch.compiler.disable
+def _cumsum_dim1(x: torch.Tensor) -> torch.Tensor:
+    """Evita bug do SplitScan(OUTER) no TorchInductor para cumsum em dim=1."""
+    return torch.cumsum(x, dim=1)
+
+
 def _apply_2d_rotation(x: torch.Tensor, angles: torch.Tensor) -> torch.Tensor:
     """Aplica rotação 2D por pares no eixo de estado N.
 
@@ -158,7 +164,7 @@ class Mamba3Block(nn.Module):
         alpha = torch.exp(dt * A)                                        # [B, T, H]
 
         # Fase cumulativa complexa: φ_t = Σ_{j<=t} Δ_j · θ_j
-        phase = torch.cumsum(dt.unsqueeze(-1) * theta, dim=1)            # [B, T, H, N/2]
+        phase = _cumsum_dim1(dt.unsqueeze(-1) * theta)                   # [B, T, H, N/2]
         B_rot = _apply_2d_rotation(B, -phase)                            # [B, T, H, N, R]
         C_rot = _apply_2d_rotation(C, -phase)                            # [B, T, H, N, R]
 
